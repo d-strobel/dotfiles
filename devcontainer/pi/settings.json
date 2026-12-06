@@ -5,11 +5,15 @@
   "enableInstallTelemetry": false,
   "defaultProjectTrust": "always",
   "hideThinkingBlock": true,
-  "npmCommand": ["bun"],
+  "npmCommand": [
+    "bun"
+  ],
   "packages": [
     "npm:@aliou/pi-guardrails",
     "npm:pi-btw",
     "npm:pi-web-access",
     "npm:pi-subagents"
-  ]
+  ],
+  "defaultProvider": "github-copilot",
+  "defaultModel": "claude-opus-5.5"
 }
