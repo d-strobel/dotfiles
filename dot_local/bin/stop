@@ -1,0 +1,33 @@
+#!/usr/bin/env bash
+# vi: set ft=sh
+
+devsy_stop() {
+  devsy workspace stop .
+}
+
+# Check if devcontainer specs are present
+if ! [[ -e "./.devcontainer.json" || -e "./.devcontainer/devcontainer.json"  ]]; then
+  echo "No devcontainer specs present"
+  exit 1
+fi
+
+# Check devsy workspace status
+if ! devsy_workspace_status=$(devsy workspace status --result-format plain . 2>/dev/null); then
+  exit 0
+fi
+
+# Handle workspace status cases
+case "$devsy_workspace_status" in
+  Running)
+    devsy_stop
+    ;;
+  Stopped)
+    echo "Devsy workspace already stopped"
+    ;;
+  *)
+    echo "Unknown Devsy workspace status: $devsy_workspace_status"
+    exit 1
+    ;;
+esac
+
+exit 0
