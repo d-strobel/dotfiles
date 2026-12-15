@@ -97,6 +97,16 @@ on-lid-opened = {
 match = { connector = "eDP-1" }
 scale = 1.5
 
+# Home monitor
+[[outputs]]
+match.serial-number = "67D0PJ4"
+scale = 1.5
+mode = {
+    width = 3840,
+    height = 2160,
+    refresh-rate = 120.0,
+}
+
 # Global shortcuts
 [shortcuts]
 # Focus windows
