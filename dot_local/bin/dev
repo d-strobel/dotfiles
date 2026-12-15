@@ -7,6 +7,7 @@ devsy_up() {
   --dotfiles "$DEVPOD_DOTFILES" \
   --workspace-env-file "$DEVPOD_WORKSPACE_ENV_FILE" \
   --ssh-config "$DEVPOD_SSH_CONFIG" \
+  --provider "$DEVPOD_PROVIDER" \
   -v \
   .
 }
