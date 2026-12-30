@@ -80,6 +80,12 @@ if [ ! -d "$HOME/.local/share/nvim/site/pack/core/opt/fzf-lua" ]; then
     nvim --headless "+qa"
 fi
 
+# Install pi packages if not already installed
+if [ ! -f "$HOME/.pi/agent/npm/node_modules/pi-subagents/index.js" ]; then
+    echo "Installing Pi extensions"
+    pi update --extensions
+fi
+
 # Install Graphify Pi skill if not already installed
 if [ ! -f "$HOME/.pi/agent/skills/graphify/SKILL.md" ]; then
     echo "Installing Graphify Pi skill"
