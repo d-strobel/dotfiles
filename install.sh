@@ -86,6 +86,15 @@ if [ ! -f "$HOME/.pi/agent/npm/node_modules/pi-subagents/index.js" ]; then
     pi update --extensions
 fi
 
+# Create Pi skills dir
+if [ ! -d "$HOME/.pi/agent/skills" ]; then
+    echo "Creating Pi skills directory"
+    mkdir "$HOME/.pi/agent/skills"
+fi
+
+# Symlink Pi skills
+ensure_symlink "$DOTFILES_SOURCE_PATH/devcontainer/pi/skills/handoff" "$HOME/.pi/agent/skills/handoff"
+
 # Install Graphify Pi skill if not already installed
 if [ ! -f "$HOME/.pi/agent/skills/graphify/SKILL.md" ]; then
     echo "Installing Graphify Pi skill"
