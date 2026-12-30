@@ -1,7 +1,7 @@
 {
   "theme": "light/dark",
   "quietStartup": "header",
-  "defaultThinkingLevel": "medium",
+  "defaultThinkingLevel": "low",
   "enableInstallTelemetry": false,
   "defaultProjectTrust": "always",
   "hideThinkingBlock": true,
@@ -14,6 +14,6 @@
     "npm:pi-web-access",
     "npm:pi-subagents"
   ],
-  "defaultProvider": "github-copilot",
-  "defaultModel": "claude-opus-5.5"
+  "defaultProvider": "opencode-go",
+  "defaultModel": "deepseek-v4.1-flash"
 }
